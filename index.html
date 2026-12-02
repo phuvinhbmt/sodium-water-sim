@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Sodium + Water Reaction Lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #dbeafe;
+        color: #f1f5f9;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      #canvas-container {
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .hud-top {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .panel {
+        background: rgba(15, 23, 42, 0.78);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 14px 18px;
+        pointer-events: auto;
+      }
+
+      .title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #f8fafc;
+        margin-bottom: 4px;
+      }
+
+      .equation {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        color: #38bdf8;
+      }
+
+      .telemetry {
+        display: flex;
+        gap: 20px;
+      }
+
+      .metric {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .metric-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94a3b8;
+      }
+
+      .metric-value {
+        font-size: 18px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #f8fafc;
+      }
+
+      .controls {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 16px;
+        background: rgba(15, 23, 42, 0.82);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        z-index: 10;
+      }
+
+      button {
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+        background: #2563eb;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.1s ease;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      button:active {
+        transform: scale(0.97);
+      }
+
+      button.warn {
+        background: #ea580c;
+      }
+
+      button.warn:hover {
+        background: #c2410c;
+      }
+
+      button.secondary {
+        background: #334155;
+      }
+
+      button.secondary:hover {
+        background: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="hud-top">
+      <div class="panel">
+        <div class="title">Alkali Metal Lab: Sodium + Water</div>
+        <div class="equation">2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)↑ + Heat</div>
+      </div>
+
+      <div class="panel telemetry">
+        <div class="metric">
+          <span class="metric-label">Temp</span>
+          <span class="metric-value" id="hud-temp">22.0 °C</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Mass</span>
+          <span class="metric-value" id="hud-mass">1.00 g</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Solution pH</span>
+          <span class="metric-value" id="hud-ph">7.0</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">State</span>
+          <span class="metric-value" id="hud-state">Solid</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="drop-small">Drop Small (0.5g)</button>
+      <button id="drop-medium">Drop Medium (1.0g)</button>
+      <button id="drop-large" class="warn">Drop Large (1.8g)</button>
+      <button id="reset-water" class="secondary">Fresh Water (pH 7)</button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
